@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quem Somos - Calculadora de Carbono</title>
+    
+    <!-- Script do Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Importação da Fonte (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Configuração de Cores e Fontes do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-green-light': '#F0FFF4',
+                        'brand-green': '#2F855A',
+                        'brand-green-dark': '#276749',
+                        'brand-teal': '#319795',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: linear-gradient(135deg, #f0fff4, #e6fffa, #f0f9ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Efeito Glassmorphism + Setup para Tilt e Glow */
+        .team-card {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+            will-change: transform;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Efeito de brilho que segue o mouse */
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(47, 133, 90, 0.25), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+        }
+
+        .team-card:hover::before {
+            opacity: 1;
+        }
+
+        .team-card-content {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- ==== MENU DE NAVEGAÇÃO ==== -->
+    <header id="navbar" class="sticky top-0 z-50 transition-all duration-300 bg-gradient-to-r from-brand-green to-brand-teal shadow-lg">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="calculadora_carbono.html#inicio" class="text-2xl font-bold text-white">Calculadora de Carbono</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="quem_somos.html" class="text-green-200 font-bold relative group"> <!-- Página Ativa -->
+                    Quem Somos
+                    <span class="absolute left-0 -bottom-1 w-full h-0.5 bg-green-200"></span>
+                </a>
+                <a href="calculadora_carbono.html#calculadora" class="text-white hover:text-green-200 relative group">
+                    Calculadora
+                    <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-green-200 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="calculadora_carbono.html#projetos" class="text-white hover:text-green-200 relative group">
+                    Projetos
+                    <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-green-200 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="calculadora_carbono.html#faq" class="text-white hover:text-green-200 relative group">
+                    Dúvidas
+                    <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-green-200 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </div>
+            <!-- Menu Mobile (placeholder) -->
+            <div class="md:hidden">
+                <button class="text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ==== SEÇÃO "QUEM SOMOS" ATUALIZADA ==== -->
+        <section id="quem-somos" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 animate-fade-in-up">
+                    <h1 class="text-5xl font-extrabold text-brand-green-dark mb-4">Quem Somos</h1>
+                    <p class="text-xl text-gray-700 max-w-3xl mx-auto">
+                        Conheça nossa equipe e veja o que cada um contribuiu para este projeto.
+                    </p>
+                </div>
+                
+                <!-- Container da Equipe -->
+                <div class="flex flex-wrap justify-center gap-8">
+                    <!-- Card Julia -->
+                    <div class="team-card animate-fade-in-up w-full max-w-sm md:max-w-xs text-center" style="animation-delay: 0.2s;">
+                        <div class="team-card-content p-8">
+                            <img src="/img/julia.jpeg" alt="Foto da Julia" class="w-36 h-36 rounded-full mx-auto mb-4 border-4 border-white/80 shadow-md">
+                            <p class="text-sm text-brand-green-dark font-semibold mb-2">Integrante</p>
+                            <h2 class="text-2xl font-bold text-brand-green-dark mb-3">Julia</h2>
+                            <p class="text-gray-700 text-sm">
+                               Responsável pelo desenvolvimento do site e implementação da calculadora de carbono.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Card Integrante 2 -->
+                    <div class="team-card animate-fade-in-up w-full max-w-sm md:max-w-xs text-center" style="animation-delay: 0.3s;">
+                        <div class="team-card-content p-8">
+                            <img src="/img/caio.jpg" alt="Foto do Integrante 2" class="w-36 h-36 rounded-full mx-auto mb-4 border-4 border-white/80 shadow-md">
+                            <p class="text-sm text-brand-green-dark font-semibold mb-2">Integrante</p>
+                            <h2 class="text-2xl font-bold text-brand-green-dark mb-3">Caio</h2>
+                            <p class="text-gray-700 text-sm">
+                               Pesquisa e compilação de dados sobre créditos de carbono e metas ambientais.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Card Integrante 3 -->
+                    <div class="team-card animate-fade-in-up w-full max-w-sm md:max-w-xs text-center" style="animation-delay: 0.4s;">
+                        <div class="team-card-content p-8">
+                            <img src="/img/gui araujo2.jpg" alt="Foto do Integrante 3" class="w-36 h-36 rounded-full mx-auto mb-4 border-4 border-white/80 shadow-md">
+                            <p class="text-sm text-brand-green-dark font-semibold mb-2">Integrante</p>
+                            <h2 class="text-2xl font-bold text-brand-green-dark mb-3">GuiAraujo</h2>
+                            <p class="text-gray-700 text-sm">
+                               Design visual do site, incluindo cores, layout e responsividade para dispositivos móveis.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Card Integrante 4 -->
+                    <div class="team-card animate-fade-in-up w-full max-w-sm md:max-w-xs text-center" style="animation-delay: 0.5s;">
+                        <div class="team-card-content p-8">
+                             <img src="/img/gabriel.jpg" alt="Foto do Integrante 4" class="w-36 h-36 rounded-full mx-auto mb-4 border-4 border-white/80 shadow-md">
+                            <p class="text-sm text-brand-green-dark font-semibold mb-2">Integrante</p>
+                            <h2 class="text-2xl font-bold text-brand-green-dark mb-3">Gabriel</h2>
+                            <p class="text-gray-700 text-sm">
+                               Produção de conteúdo textual, incluindo explicações sobre compensação de carbono.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Card Integrante 5 -->
+                    <div class="team-card animate-fade-in-up w-full max-w-sm md:max-w-xs text-center" style="animation-delay: 0.6s;">
+                        <div class="team-card-content p-8">
+                            <img src="/img/sales.jpg" alt="Foto do Integrante 5" class="w-36 h-36 rounded-full mx-auto mb-4 border-4 border-white/80 shadow-md">
+                            <p class="text-sm text-brand-green-dark font-semibold mb-2">Integrante</p>
+                            <h2 class="text-2xl font-bold text-brand-green-dark mb-3">GuiSales</h2>
+                            <p class="text-gray-700 text-sm">
+                               Coordenação e organização geral do projeto, garantindo a integração de todas as partes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==== RODAPÉ ==== -->
+    <footer class="bg-brand-green-dark text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Calculadora de Carbono. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.team-card');
+
+            cards.forEach(card => {
+                // Efeito de Inclinação (Tilt)
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    const rotateX = ((y - centerY) / centerY) * -7; // Rotação máxima de 7 graus
+                    const rotateY = ((x - centerX) / centerX) * 7;  // Rotação máxima de 7 graus
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+                    
+                    // Atualiza a posição do brilho
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+
+                // Reseta o efeito quando o mouse sai
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Carbono - Calcule sua Pegada</title>
+    
+    <!-- Script do Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Importação da Fonte (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Importação do Chart.js (para o gráfico) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Configuração de Cores e Fontes do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-green-light': '#F0FFF4',
+                        'brand-green': '#2F855A',
+                        'brand-green-dark': '#276749',
+                        'brand-teal': '#319795',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Estilos CSS Customizados -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #f7fafc; /* bg-gray-100 */
+        }
+
+        /* Animação de fade-in para o resultado */
+        #resultado-container {
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+            opacity: 0;
+            transform: translateY(20px);
+            max-height: 0;
+            overflow: hidden;
+        }
+        #resultado-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+            max-height: 2000px; /* Suficiente para cobrir o conteúdo */
+        }
+        
+        /* Estilo para o menu fixo com fundo */
+        .scrolled {
+            background-color: rgba(39, 103, 73, 0.95); /* brand-green-dark com transparência */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- ==== MENU DE NAVEGAÇÃO ==== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 scrolled">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="calculadora_carbono.html#inicio" class="text-2xl font-bold text-white">Calculadora de Carbono</a>
+            <a href="calculadora_carbono.html" class="text-white hover:text-green-200 relative group">
+                Voltar à Página Principal
+                <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-green-200 transition-all duration-300 group-hover:w-full"></span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 pt-32 pb-20">
+        
+        <!-- ==== SEÇÃO DA CALCULADORA ==== -->
+        <section id="calculadora" class="max-w-4xl mx-auto">
+            <div class="bg-white p-8 md:p-12 rounded-xl shadow-2xl">
+                <h2 class="text-4xl font-bold text-center text-brand-green-dark mb-8">
+                    Calcule sua Pegada de Carbono
+                </h2>
+                <p class="text-center text-gray-600 mb-10">
+                    Preencha os campos abaixo para obter uma estimativa de suas emissões mensais.
+                </p>
+
+                <!-- Formulário da Calculadora -->
+                <form id="carbon-form" class="space-y-6">
+                    <!-- Energia Elétrica -->
+                    <div>
+                        <label for="energia" class="block text-lg font-semibold text-gray-700 mb-2">Consumo de Energia Elétrica (kWh/mês)</label>
+                        <input type="number" id="energia" name="energia" min="0" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-green transition-all"
+                               placeholder="Ex: 150">
+                    </div>
+                    
+                    <!-- Combustível -->
+                    <div>
+                        <label for="combustivel" class="block text-lg font-semibold text-gray-700 mb-2">Consumo de Combustível (litros/mês)</label>
+                        <input type="number" id="combustivel" name="combustivel" min="0" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-green transition-all"
+                               placeholder="Ex: 50">
+                    </div>
+
+                    <!-- Viagens Aéreas -->
+                    <div>
+                        <label for="voos" class="block text-lg font-semibold text-gray-700 mb-2">Viagens Aéreas (km/mês)</label>
+                        <input type="number" id="voos" name="voos" min="0" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-green transition-all"
+                               placeholder="Ex: 1000">
+                    </div>
+
+                    <!-- Outras Emissões -->
+                    <div>
+                        <label for="outros" class="block text-lg font-semibold text-gray-700 mb-2">Outras Emissões (kg CO₂/mês) <span class="text-sm font-normal text-gray-500">(opcional)</span></label>
+                        <input type="number" id="outros" name="outros" min="0"
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-green transition-all"
+                               placeholder="Ex: 20">
+                    </div>
+
+                    <!-- Botão de Calcular -->
+                    <div class="pt-4">
+                        <button type="submit"
+                                class="w-full py-4 px-8 bg-gradient-to-r from-brand-green to-brand-teal text-white font-bold rounded-lg text-lg shadow-lg hover:shadow-xl hover:scale-[1.02] transform transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-green-300">
+                            Calcular Emissões
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==== SEÇÃO DE RESULTADO (Oculta por padrão) ==== -->
+        <section id="resultado-container" class="max-w-4xl mx-auto mt-12">
+            <div class="bg-white p-8 md:p-12 rounded-xl shadow-2xl">
+                <h2 class="text-3xl font-bold text-center text-brand-green-dark mb-8">
+                    Seu Resultado
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <!-- Gráfico -->
+                    <div class="w-full h-64 md:h-80">
+                        <canvas id="emission-chart"></canvas>
+                    </div>
+
+                    <!-- Resultados Numéricos -->
+                    <div class="space-y-6">
+                        <!-- Total -->
+                        <div class="bg-brand-green-light p-6 rounded-lg text-center">
+                            <p class="text-lg text-brand-green-dark font-semibold">Total de Emissões (Mensal)</p>
+                            <p id="total-emissoes" class="text-5xl font-extrabold text-brand-green-dark">0.00</p>
+                            <p class="text-lg text-gray-600">toneladas de CO₂</p>
+                        </div>
+                        
+                        <!-- Créditos -->
+                        <div class="bg-gray-100 p-4 rounded-lg text-center">
+                            <p class="text-md text-gray-700 font-semibold">Créditos para Compensar</p>
+                            <p id="total-creditos" class="text-3xl font-bold text-brand-teal">0</p>
+                        </div>
+                        
+                        <!-- Custo -->
+                        <div class="bg-gray-100 p-4 rounded-lg text-center">
+                            <p class="text-md text-gray-700 font-semibold">Custo Estimado (USD)</p>
+                            <p id="custo-estimado" class="text-3xl font-bold text-brand-teal">$0 - $0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sugestão de Projetos -->
+                <div class="mt-10 pt-8 border-t border-gray-200">
+                     <h3 class="text-2xl font-bold text-center text-brand-green-dark mb-6">
+                        Como Compensar?
+                    </h3>
+                    <p class="text-center text-gray-600 mb-6">
+                        Você pode neutralizar sua pegada apoiando projetos de redução de emissões. Sugerimos:
+                    </p>
+                    <div id="projetos-sugeridos" class="flex flex-wrap justify-center gap-4">
+                        <!-- Projetos serão inseridos aqui pelo JS -->
+                    </div>
+                     <p class="text-center text-gray-500 text-sm mt-6">
+                        Estes são apenas alguns exemplos dos projetos disponíveis na <a href="calculadora_carbono.html#projetos" class="text-brand-green hover:underline">nossa plataforma</a>.
+                    </p>
+                </div>
+
+                <!-- Botão de Recalcular -->
+                <div class="mt-8 pt-4 text-center">
+                    <button id="recalcular"
+                            class="py-3 px-8 bg-gray-200 text-gray-700 font-bold rounded-lg text-md shadow-md hover:bg-gray-300 transform transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-gray-300">
+                        Calcular Novamente
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==== RODAPÉ ==== -->
+    <footer class="bg-brand-green-dark text-white py-8 mt-20">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Calculadora de Carbono. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    
+    <!-- ==== SCRIPTS JS ==== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const form = document.getElementById('carbon-form');
+            const resultadoContainer = document.getElementById('resultado-container');
+            const botaoRecalcular = document.getElementById('recalcular');
+            
+            // Elementos de resultado
+            const totalEmissoesEl = document.getElementById('total-emissoes');
+            const totalCreditosEl = document.getElementById('total-creditos');
+            const custoEstimadoEl = document.getElementById('custo-estimado');
+            const projetosSugeridosEl = document.getElementById('projetos-sugeridos');
+            
+            // Fatores de Emissão (em toneladas de CO₂)
+            const FATOR_ENERGIA = 0.000233;  // tCO₂ por kWh
+            const FATOR_COMBUSTIVEL = 0.00231; // tCO₂ por litro
+            const FATOR_VOOS = 0.00015;      // tCO₂ por km
+            
+            // Custo por crédito
+            const CUSTO_MIN_CREDITO = 10; // USD
+            const CUSTO_MAX_CREDITO = 50; // USD
+            
+            // Lista de projetos
+            const TODOS_PROJETOS = [
+                "Plantio de Árvores",
+                "Energia Solar",
+                "Reciclagem de Resíduos",
+                "Proteção de Florestas",
+                "Mobilidade Sustentável",
+                "Créditos Verificados"
+            ];
+            
+            let emissionChart = null; // Variável para armazenar a instância do gráfico
+            
+            // --- Função de Cálculo ---
+            const calcularEmissoes = (e) => {
+                e.preventDefault();
+                
+                // 1. Obter valores do formulário
+                const energiaKWh = parseFloat(document.getElementById('energia').value) || 0;
+                const combustivelLitros = parseFloat(document.getElementById('combustivel').value) || 0;
+                const voosKm = parseFloat(document.getElementById('voos').value) || 0;
+                const outrosKg = parseFloat(document.getElementById('outros').value) || 0;
+                
+                // 2. Calcular emissões por categoria (em toneladas)
+                const emissoesEnergia = energiaKWh * FATOR_ENERGIA;
+                const emissoesCombustivel = combustivelLitros * FATOR_COMBUSTIVEL;
+                const emissoesVoos = voosKm * FATOR_VOOS;
+                const emissoesOutros = outrosKg / 1000; // Converter kg para toneladas
+                
+                const totalEmissoes = emissoesEnergia + emissoesCombustivel + emissoesVoos + emissoesOutros;
+                
+                // 3. Calcular créditos e custos
+                // 1 crédito = 1 tonelada de CO₂ (arredondado para cima)
+                const totalCreditos = Math.ceil(totalEmissoes); 
+                const custoMin = totalCreditos * CUSTO_MIN_CREDITO;
+                const custoMax = totalCreditos * CUSTO_MAX_CREDITO;
+                
+                // 4. Atualizar a UI
+                totalEmissoesEl.textContent = totalEmissoes.toFixed(2);
+                totalCreditosEl.textContent = totalCreditos;
+                custoEstimadoEl.textContent = `$${custoMin} - $${custoMax}`;
+                
+                // 5. Sugerir projetos aleatórios
+                sugerirProjetos();
+                
+                // 6. Criar ou atualizar o gráfico
+                const dadosGrafico = {
+                    labels: ['Energia', 'Combustível', 'Voos', 'Outros'],
+                    datasets: [{
+                        label: 'Emissões (tCO₂)',
+                        data: [
+                            emissoesEnergia.toFixed(2), 
+                            emissoesCombustivel.toFixed(2), 
+                            emissoesVoos.toFixed(2), 
+                            emissoesOutros.toFixed(2)
+                        ],
+                        backgroundColor: [
+                            '#319795', // brand-teal
+                            '#2F855A', // brand-green
+                            '#276749', // brand-green-dark
+                            '#B2F5EA'  // teal-100
+                        ],
+                        hoverOffset: 4
+                    }]
+                };
+                criarOuAtualizarGrafico(dadosGrafico);
+
+                // 7. Mostrar resultados e rolar
+                resultadoContainer.classList.add('visible');
+                resultadoContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+            
+            // --- Função para Sugerir Projetos ---
+            const sugerirProjetos = () => {
+                projetosSugeridosEl.innerHTML = ''; // Limpar sugestões anteriores
+                
+                // Embaralhar projetos e pegar os 3 primeiros
+                const projetosEmbaralhados = [...TODOS_PROJETOS].sort(() => 0.5 - Math.random());
+                const sugestoes = projetosEmbaralhados.slice(0, 3);
+                
+                sugestoes.forEach(projeto => {
+                    const badge = document.createElement('span');
+                    badge.className = "bg-green-100 text-brand-green-dark text-sm font-semibold px-4 py-2 rounded-full";
+                    badge.textContent = projeto;
+                    projetosSugeridosEl.appendChild(badge);
+                });
+            };
+
+            // --- Função do Gráfico (Chart.js) ---
+            const criarOuAtualizarGrafico = (data) => {
+                const ctx = document.getElementById('emission-chart').getContext('2d');
+                
+                if (emissionChart) {
+                    // Se o gráfico existe, atualiza os dados
+                    emissionChart.data = data;
+                    emissionChart.update();
+                } else {
+                    // Se não, cria um novo gráfico
+                    emissionChart = new Chart(ctx, {
+                        type: 'doughnut', // Tipo do gráfico
+                        data: data,
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: 'bottom',
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'Composição das Emissões',
+                                    font: {
+                                        size: 16
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            };
+            
+            // --- Função de Recalcular ---
+            const resetarCalculadora = () => {
+                resultadoContainer.classList.remove('visible');
+                form.reset();
+                window.scrollTo({
+                    top: form.offsetTop - 150, // Rola para o topo do formulário
+                    behavior: 'smooth'
+                });
+            };
+            
+            // --- Adicionar Event Listeners ---
+            form.addEventListener('submit', calcularEmissoes);
+            botaoRecalcular.addEventListener('click', resetarCalculadora);
+
+        });
+    </script>
+</body>
+</html>
+

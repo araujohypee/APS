@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Carbono - Calcule e Compense sua Pegada</title>
+    
+    <!-- Script do Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Importação da Fonte (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Configuração de Cores e Fontes do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-green-light': '#F0FFF4',
+                        'brand-green': '#2F855A',
+                        'brand-green-dark': '#276749',
+                        'brand-teal': '#319795',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Estilos CSS Customizados -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Efeito de fade-in para animação de scroll */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Estilo para o menu fixo com fundo */
+        .scrolled {
+            background-color: rgba(39, 103, 73, 0.95); /* brand-green-dark com transparência */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        /* Estilos do Acordeão (FAQ) */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        
+        /* Fundo texturizado suave para o Hero */
+        #inicio {
+            background-color: #f0fdf4;
+            animation: pulse-bg 10s infinite alternate;
+        }
+        
+        @keyframes pulse-bg {
+            0% { background-color: #f0fdf4; } /* brand-green-light mais claro */
+            100% { background-color: #e6fcf5; } /* Um tom ligeiramente diferente */
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- ==== MENU DE NAVEGAÇÃO ==== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#inicio" class="text-2xl font-bold text-white">Calculadora de Carbono</a>
+            <!-- Links do Menu Desktop -->
+            <div class="hidden md:flex space-x-6">
+                <a href="quem_somos.html" class="text-white hover:text-green-200 relative group">
+                    Quem Somos
+                    <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-green-200 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="calculadora_pagina.html" class="text-white hover:text-green-200 relative group">
+                    Calculadora
+                    <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-green-200 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#projetos" class="text-white hover:text-green-200 relative group">
+                    Projetos
+                    <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-green-200 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#faq" class="text-white hover:text-green-200 relative group">
+                    Dúvidas Frequentes
+                    <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-green-200 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </div>
+            <!-- Botão do Menu Mobile -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Menu Mobile (Dropdown) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-green-dark shadow-lg">
+            <a href="quem_somos.html" class="block px-6 py-3 text-white hover:bg-brand-green">Quem Somos</a>
+            <a href="calculadora_pagina.html" class="block px-6 py-3 text-white hover:bg-brand-green">Calculadora</a>
+            <a href="#projetos" class="block px-6 py-3 text-white hover:bg-brand-green">Projetos</a>
+            <a href="#faq" class="block px-6 py-3 text-white hover:bg-brand-green">Dúvidas Frequentes</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==== SEÇÃO INICIAL "HERO" ==== -->
+        <!-- Esta é a linha corrigida, sem o URL da imagem placeholder -->
+        <section id="inicio" class="h-screen flex items-center justify-center text-center pt-16" style="background-image: linear-gradient(to right, rgba(47, 133, 90, 0.8), rgba(49, 151, 149, 0.7)); background-size: cover; background-position: center; background-attachment: fixed;">
+            <div class="animate-on-scroll">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.4);">
+                    Bem-vindo à Calculadora de Carbono
+                </h1>
+                <p class="text-xl md:text-2xl text-white mb-10 font-light" style="text-shadow: 1px 1px 4px rgba(0,0,0,0.3);">
+                    Calcule sua pegada de carbono e descubra como compensá-la!
+                </p>
+                <a href="calculadora_pagina.html" class="px-10 py-4 bg-gradient-to-r from-white to-gray-100 text-brand-green-dark font-bold rounded-full text-lg shadow-lg hover:shadow-2xl hover:scale-105 transform transition-all duration-300">
+                    Calcular Agora
+                </a>
+            </div>
+        </section>
+
+        <!-- ==== SEÇÃO "NÚMEROS" ==== -->
+        <section id="numeros" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center text-brand-green-dark mb-12 animate-on-scroll">
+                    A Urgência Climática em Números
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-gradient-to-br from-brand-green to-brand-teal text-white p-8 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105 animate-on-scroll" style="transition-delay: 0.1s;">
+                        <h3 class="text-5xl font-extrabold mb-2">415 ppm</h3>
+                        <p class="text-lg">CO₂ na atmosfera</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="bg-gradient-to-br from-brand-green to-brand-teal text-white p-8 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105 animate-on-scroll" style="transition-delay: 0.2s;">
+                        <h3 class="text-5xl font-extrabold mb-2">1.1°C</h3>
+                        <p class="text-lg">Aumento da temperatura global</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="bg-gradient-to-br from-brand-green to-brand-teal text-white p-8 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105 animate-on-scroll" style="transition-delay: 0.3s;">
+                        <h3 class="text-5xl font-extrabold mb-2">36.7 Gt</h3>
+                        <p class="text-lg">CO₂ emitidos em 2022</p>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="bg-gradient-to-br from-brand-green to-brand-teal text-white p-8 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105 animate-on-scroll" style="transition-delay: 0.4s;">
+                        <h3 class="text-5xl font-extrabold mb-2">2030</h3>
+                        <p class="text-lg">Meta neutralidade climática</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==== SEÇÃO "FUNCIONALIDADES" ==== -->
+        <section id="funcionalidades" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center text-brand-green-dark mb-12 animate-on-scroll">
+                    Funcionalidades da Calculadora
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg border border-transparent hover:border-brand-green transform transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 animate-on-scroll" style="transition-delay: 0.1s;">
+                        <div class="text-brand-green mb-4">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h3m-3-10h3m0 0a2 2 0 100-4 2 2 0 000 4zM4 7h1m0 0V4m0 3h1m0 0V4m0 3h1m0 0V4m0 3h1m0 0V4m0 3h1m0 0V4m0 3h1m0 0V4m0 3h1m0 0V4m0 3H4m0 0v3m0 0h1m0 0v3m0 0h1m0 0v3m0 0h1m0 0v3m0 0h1m0 0v3m0 0h1m0 0v3m0 0H4m0 0v-3m0 0H3m0 0v-3m0 0H2m0 0v-3m0 0H1m0 0V7m0 0h1m0 0V4m0 3h1m0 0V4m0 3h1m0 0V4m0 3h1M7 7h1m0 0v3m0 0h1m0 0v3m0 0h1m0 0v3m0 0h1m0 0v3m0 0h1m0 0v3m0 0h1m0 0v3m0 0h1m0 0v3m0 0h1m0 0v-3m0 0h-1m0 0v-3m0 0h-1m0 0v-3m0 0h-1m0 0v-3m0 0h-1m0 0v-3m0 0h-1m0 0V7m0 0h-1m0 0V4m0 3h-1m0 0V4m0 3h-1m0 0V4m0 3H7m0 0v3m0 0h-1m0 0v3m0 0h-1m0 0v3m0 0h-1m0 0v3m0 0H7m0 0v-3m0 0H6m0 0v-3m0 0H5m0 0v-3m0 0H4m0 0V7m0 0h1m0 0V4m0 3h1m0 0V4m0 3h1"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-green-dark mb-3">Cálculo Preciso</h3>
+                        <p class="text-gray-600">Estime suas emissões com base em energia, combustível e viagens.</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg border border-transparent hover:border-brand-green transform transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 animate-on-scroll" style="transition-delay: 0.2s;">
+                        <div class="text-brand-green mb-4">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-green-dark mb-3">Créditos de Carbono</h3>
+                        <p class="text-gray-600">Calcule quantos créditos são necessários para compensar sua pegada.</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg border border-transparent hover:border-brand-green transform transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 animate-on-scroll" style="transition-delay: 0.3s;">
+                        <div class="text-brand-green mb-4">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0c-1.11 0-2.08-.402-2.599-1M12 16v1m0-1c-1.657 0-3-.895-3-2s1.343-2 3-2 3-.895 3-2-1.343-2-3-2m0 8c1.11 0 2.08.402 2.599 1"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-green-dark mb-3">Custo Financeiro</h3>
+                        <p class="text-gray-600">Veja o investimento estimado para neutralizar suas emissões.</p>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg border border-transparent hover:border-brand-green transform transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 animate-on-scroll" style="transition-delay: 0.4s;">
+                        <div class="text-brand-green mb-4">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.965l-2.287 2.287-.588.588a2 2 0 01-2.828 0l-2.828-2.828a2 2 0 010-2.828l.588-.588 2.287-2.287a6 6 0 00.965-3.86l-.477-2.387a2 2 0 00-.547-1.022l-1.414-1.414a2 2 0 00-2.828 0L3 5.586a2 2 0 000 2.828l1.414 1.414a2 2 0 00.547 1.022l.477 2.387a6 6 0 00-.965 3.86l-2.287 2.287-.588.588a2 2 0 000 2.828l2.828 2.828a2 2 0 002.828 0l.588-.588 2.287-2.287a6 6 0 003.86-.965l2.387.477a2 2 0 001.022.547l1.414 1.414a2 2 0 002.828 0l1.414-1.414a2 2 0 000-2.828l-1.414-1.414z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-green-dark mb-3">Projetos de Redução</h3>
+                        <p class="text-gray-600">Liste opções de compensação ambiental certificadas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ==== SEÇÃO "PROJETOS DE COMPENSAÇÃO" ==== -->
+        <section id="projetos" class="py-20 bg-brand-green-light">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center text-brand-green-dark mb-12 animate-on-scroll">
+                    Projetos de Compensação Ambiental
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Projeto 1: Plantio de Árvores -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 animate-on-scroll" style="transition-delay: 0.1s;">
+                        <div class="p-8 text-center">
+                            <div class="text-brand-teal mb-4 w-16 h-16 mx-auto flex items-center justify-center bg-teal-50 rounded-full">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13V5M9 8h6"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-green-dark">Plantio de Árvores</h3>
+                        </div>
+                    </div>
+                    <!-- Projeto 2: Energia Solar -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 animate-on-scroll" style="transition-delay: 0.2s;">
+                        <div class="p-8 text-center">
+                            <div class="text-brand-teal mb-4 w-16 h-16 mx-auto flex items-center justify-center bg-teal-50 rounded-full">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-green-dark">Energia Solar</h3>
+                        </div>
+                    </div>
+                    <!-- Projeto 3: Reciclagem de Resíduos -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 animate-on-scroll" style="transition-delay: 0.3s;">
+                        <div class="p-8 text-center">
+                            <div class="text-brand-teal mb-4 w-16 h-16 mx-auto flex items-center justify-center bg-teal-50 rounded-full">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-green-dark">Reciclagem de Resíduos</h3>
+                        </div>
+                    </div>
+                    <!-- Projeto 4: Proteção de Florestas -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 animate-on-scroll" style="transition-delay: 0.4s;">
+                        <div class="p-8 text-center">
+                            <div class="text-brand-teal mb-4 w-16 h-16 mx-auto flex items-center justify-center bg-teal-50 rounded-full">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-green-dark">Proteção de Florestas</h3>
+                        </div>
+                    </div>
+                    <!-- Projeto 5: Mobilidade Sustentável -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 animate-on-scroll" style="transition-delay: 0.5s;">
+                        <div class="p-8 text-center">
+                            <div class="text-brand-teal mb-4 w-16 h-16 mx-auto flex items-center justify-center bg-teal-50 rounded-full">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-green-dark">Mobilidade Sustentável</h3>
+                        </div>
+                    </div>
+                    <!-- Projeto 6: Créditos de Carbono -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 animate-on-scroll" style="transition-delay: 0.6s;">
+                        <div class="p-8 text-center">
+                            <div class="text-brand-teal mb-4 w-16 h-16 mx-auto flex items-center justify-center bg-teal-50 rounded-full">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-green-dark">Créditos Verificados</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==== SEÇÃO "DÚVIDAS FREQUENTES (FAQ)" ==== -->
+        <section id="faq" class="py-20 bg-white">
+            <div class="container mx-auto px-6 max-w-4xl animate-on-scroll">
+                <h2 class="text-4xl font-bold text-center text-brand-green-dark mb-12">
+                    Dúvidas Frequentes
+                </h2>
+                <div class="space-y-4" id="accordion-container">
+                    <!-- Pergunta 1 -->
+                    <div class="border rounded-lg overflow-hidden shadow-sm">
+                        <button class="accordion-toggle w-full flex justify-between items-center p-6 text-left text-lg font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                            <span>O que é um crédito de carbono?</span>
+                            <svg class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="accordion-content p-6 pt-0 text-gray-600">
+                            <p>Um crédito de carbono representa uma tonelada de dióxido de carbono (CO₂) que deixou de ser emitida para a atmosfera. Empresas e indivíduos podem comprar esses créditos para compensar suas próprias emissões, financiando projetos que reduzem o CO₂ (como reflorestamento ou energias renováveis).</p>
+                        </div>
+                    </div>
+                    <!-- Pergunta 2 -->
+                    <div class="border rounded-lg overflow-hidden shadow-sm">
+                        <button class="accordion-toggle w-full flex justify-between items-center p-6 text-left text-lg font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                            <span>Esses números são oficiais?</span>
+                            <svg class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="accordion-content p-6 pt-0 text-gray-600">
+                            <p>Os fatores de conversão utilizados na calculadora são baseados em médias e estimativas de agências internacionais e protocolos reconhecidos (como o GHG Protocol e dados do IPCC). Eles fornecem uma excelente estimativa, mas a pegada de carbono exata pode variar dependendo da sua localização e de fatores específicos.</p>
+                        </div>
+                    </div>
+                    <!-- Pergunta 3 -->
+                    <div class="border rounded-lg overflow-hidden shadow-sm">
+                        <button class="accordion-toggle w-full flex justify-between items-center p-6 text-left text-lg font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                            <span>Compensar resolve o problema climático?</span>
+                            <svg class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="accordion-content p-6 pt-0 text-gray-600">
+                            <p>A compensação é uma ferramenta importante, mas não é a solução única. A prioridade deve ser sempre <span class="font-semibold">reduzir</span> as emissões na fonte (consumir menos energia, usar transporte sustentável, etc.). A compensação deve ser usada para neutralizar as emissões que não puderam ser evitadas.</p>
+                        </div>
+                    </div>
+                    <!-- Pergunta 4 -->
+                    <div class="border rounded-lg overflow-hidden shadow-sm">
+                        <button class="accordion-toggle w-full flex justify-between items-center p-6 text-left text-lg font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                            <span>Como escolher um projeto confiável?</span>
+                            <svg class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="accordion-content p-6 pt-0 text-gray-600">
+                            <p>Procure por projetos que sejam certificados por padrões internacionais reconhecidos, como o Verra (VCS) ou o Gold Standard. Essas certificações garantem que a redução de emissões é real, mensurável, permanente e "adicional" (ou seja, não teria acontecido sem o financiamento do crédito de carbono).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==== RODAPÉ ==== -->
+    <footer class="bg-brand-green-dark text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Calculadora de Carbono. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    
+    <!-- ==== SCRIPTS JS ==== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Lógica da Navegação Fixa com Fundo ---
+            const navbar = document.getElementById('navbar');
+            const heroSection = document.getElementById('inicio');
+            
+            const updateNavbarBg = () => {
+                // Adiciona fundo após rolar 50px ou se o menu mobile estiver aberto
+                if (window.scrollY > 50 || !mobileMenu.classList.contains('hidden')) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            };
+            
+            window.addEventListener('scroll', updateNavbarBg);
+
+            // --- Lógica de Animação de Scroll (IntersectionObserver) ---
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1 // Ativa quando 10% do elemento está visível
+            });
+
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+
+            // --- Lógica do Acordeão (FAQ) ---
+            const accordionToggles = document.querySelectorAll('.accordion-toggle');
+            
+            accordionToggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const content = toggle.nextElementSibling;
+                    const icon = toggle.querySelector('svg');
+
+                    // Fecha todos os outros
+                    accordionToggles.forEach(otherToggle => {
+                        if (otherToggle !== toggle) {
+                            otherToggle.nextElementSibling.style.maxHeight = null;
+                            otherToggle.querySelector('svg').classList.remove('rotate-180');
+                        }
+                    });
+
+                    // Abre ou fecha o clicado
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                        icon.classList.remove('rotate-180');
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.classList.add('rotate-180');
+                    }
+                });
+            });
+            
+            // --- Lógica do Menu Mobile ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                mobileMenu.classList.toggle('hidden');
+                updateNavbarBg(); // Atualiza o fundo do navbar ao abrir/fechar
+            });
+            
+            // Fecha o menu mobile se clicar em um link
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    updateNavbarBg();
+                });
+            });
+            
+            // Fecha o menu se clicar fora dele
+            document.addEventListener('click', (e) => {
+                if (!navbar.contains(e.target) && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    updateNavbarBg();
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
+
